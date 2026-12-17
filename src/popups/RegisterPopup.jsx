@@ -1,19 +1,61 @@
 import { useState } from "react";
 import "../assets/css/components/popups/register-popup.css";
 import PasswordInput from "../components/PasswordInput";
+import { useContext } from "react";
+import { PopupContext } from "../providers/PopupProvider";
+import LoadingPopup from "./LoadingPopup";
+import ErrorPopup from "./ErrorPopup";
+import request from "../util/api";
+import SuccessPopup from "./SuccessPopup";
+import { useNavigate } from "react-router-dom";
 
 export default function RegisterPopup({ params }) {
   // params: {type: 'student'/'employer'}
 
+  const { popup, setPopup } = useContext(PopupContext);
+  let navigate = useNavigate();
+
   const [type, setType] = useState(params.type);
   const [inputs, setInputs] = useState({});
+
+  const handleRegister = async () => {
+    setPopup({
+      elements: <LoadingPopup />,
+      hideHeader: true,
+      width: "fit-content",
+      minWidth: "0px",
+    });
+
+    const res = await request("POST", "/user/register", {
+      ...inputs,
+      role: type,
+    });
+    if (res.error)
+      return setPopup({
+        elements: <ErrorPopup />,
+        // hideHeader: true,
+        width: "fit-content",
+        minWidth: "0px",
+      });
+
+    setPopup({
+      title: "Successfully Registered",
+      elements: <SuccessPopup />,
+      width: "fit-content",
+      minWidth: "0px",
+      onclose:
+        type === "student"
+          ? () => navigate("/accountsetup")
+          : () => navigate("/dashboard"),
+    });
+  };
 
   return (
     <>
       <div className="type-chooser">
         <button
           className={type === "student" ? "selected" : ""}
-          onClick={(e) => {
+          onClick={() => {
             setInputs({});
             setType("student");
           }}
@@ -22,7 +64,7 @@ export default function RegisterPopup({ params }) {
         </button>
         <button
           className={type === "employer" ? "selected" : ""}
-          onClick={(e) => {
+          onClick={() => {
             setInputs({});
             setType("employer");
           }}
@@ -95,7 +137,11 @@ export default function RegisterPopup({ params }) {
         )}
       </div>
 
-      <button className="h-prim" style={{ width: "100%" }}>
+      <button
+        className="h-prim"
+        style={{ width: "100%" }}
+        onClick={handleRegister}
+      >
         REGISTER
       </button>
     </>

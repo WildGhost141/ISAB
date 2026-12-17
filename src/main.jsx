@@ -6,11 +6,23 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import LoginProvider from "./providers/LoginProvider.jsx";
 import PopupProvider from "./providers/PopupProvider.jsx";
 import GlobalsContainer from "./components/globals/GlobalsContainer.jsx";
+import AccountSetup from "./pages/AccountSetup.jsx";
+import Auth from "./pages/Auth.jsx";
 
 const router = createBrowserRouter([
   {
-    path: "/main",
+    path: "/",
     element: <App />,
+    children: [
+      {
+        path: "/",
+        element: <Auth />,
+      },
+      {
+        path: "/accountsetup",
+        element: <AccountSetup />,
+      },
+    ],
   },
   {
     path: "*",

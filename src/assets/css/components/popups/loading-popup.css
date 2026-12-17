@@ -1,0 +1,42 @@
+.loader {
+  --color-1: var(--primary-col);
+  --size: 2px;
+  width: calc(48 * var(--size));
+  height: calc(48 * var(--size));
+  border: calc(5 * var(--size)) solid var(--color-1);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.error-icon {
+    height: auto;
+    aspect-ratio: 1/1;
+
+    width: 100%;
+}
+.error-msg {
+    max-width: 300px;
+    text-align: center;
+}
+.error-msg:not(:last-child) {
+     margin-bottom: 1rem;
+}
+.error-action-container {
+    max-width: 300px;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}

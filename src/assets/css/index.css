@@ -76,17 +76,18 @@ button:hover {
     cursor: pointer;
 }
 button.h-prim:hover {
-    background-color: var(--primary-col);
+    background-color: var(--primary-col) !important;
 }
 button.h-tert:hover {
-    background-color: var(--tertiary-col);
+    background-color: var(--tertiary-col) !important;
 }
 button.big {
     font-size: 1.7rem;
 }
 
 /* Default input styling */
-input {
+input:not(.nostyle),
+textarea {
     width: 100%;
     padding: 0.5rem;
     font-size: 1rem;
@@ -95,11 +96,17 @@ input {
     border-style: solid;
     border-color: var(--primary-col);
 }
-input:focus {
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+input:not(.nostyle):focus,
+textarea:focus {
     outline: none;
     border-color: var(--secondary-col);
     border-width: 3px;
 }
-input:focus::placeholder {
+input:not(.nostyle):focus::placeholder,
+textarea:focus::placeholder {
     font-weight: bold;
 }

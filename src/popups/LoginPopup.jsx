@@ -1,12 +1,48 @@
 import { useState } from "react";
 import "../assets/css/components/popups/register-popup.css";
 import PasswordInput from "../components/PasswordInput";
+import request from "../util/api";
+import { useContext } from "react";
+import { PopupContext } from "../providers/PopupProvider";
+import LoadingPopup from "./LoadingPopup";
+import ErrorPopup from "./ErrorPopup";
+import SuccessPopup from "./SuccessPopup";
+import { useNavigate } from "react-router-dom";
 
 export default function LoginPopup({ params }) {
-  // params: {type: 'student'/'employer'}
+  // params: {type: 'student'/'company'}
+
+  const { popup, setPopup } = useContext(PopupContext);
+  let navigate = useNavigate();
 
   const [type, setType] = useState(params.type);
   const [inputs, setInputs] = useState({});
+
+  const handleLogin = async () => {
+    setPopup({
+      elements: <LoadingPopup />,
+      hideHeader: true,
+      width: "fit-content",
+      minWidth: "0px",
+    });
+
+    const res = await request("POST", "/user/login", { ...inputs, role: type });
+    if (res.error)
+      return setPopup({
+        elements: <ErrorPopup />,
+        // hideHeader: true,
+        width: "fit-content",
+        minWidth: "0px",
+      });
+
+    setPopup({
+      title: "Successfully Logged In",
+      elements: <SuccessPopup />,
+      width: "fit-content",
+      minWidth: "0px",
+      onclose: () => navigate("/explore"),
+    });
+  };
 
   return (
     <>
@@ -21,10 +57,10 @@ export default function LoginPopup({ params }) {
           STUDENT
         </button>
         <button
-          className={type === "employer" ? "selected" : ""}
+          className={type === "company" ? "selected" : ""}
           onClick={(e) => {
             setInputs({});
-            setType("employer");
+            setType("company");
           }}
         >
           EMPLOYER
@@ -67,7 +103,11 @@ export default function LoginPopup({ params }) {
         )}
       </div>
 
-      <button className="h-prim" style={{ width: "100%" }}>
+      <button
+        className="h-prim"
+        style={{ width: "100%" }}
+        onClick={handleLogin}
+      >
         LOG IN
       </button>
     </>

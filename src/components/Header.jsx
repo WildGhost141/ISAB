@@ -26,8 +26,10 @@ export default function Header() {
       <div className="flex-fullgap"></div>
 
       <div className="navbar-container">
-        {navItems.map((n) => (
-          <a href={n.route}>{n.label}</a>
+        {navItems.map((n, i) => (
+          <a key={i} href={n.route}>
+            {n.label}
+          </a>
         ))}
       </div>
 
