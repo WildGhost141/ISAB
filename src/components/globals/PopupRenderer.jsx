@@ -4,6 +4,7 @@ import { PopupContext } from "../../providers/PopupProvider";
 
 export default function PopupRenderer({ params, children }) {
   // params: {
+  //  title,
   //  width,
   //  minWidth,
   //  notDismissable,
@@ -20,8 +21,8 @@ export default function PopupRenderer({ params, children }) {
 
   const { popup, setPopup } = useContext(PopupContext);
 
-  const containerStyle = { minWidth: params.minWidth ?? '500px' };
-  if (params.width) containerStyle['width'] = params.width;
+  const containerStyle = { minWidth: params.minWidth ?? "500px" };
+  if (params.width) containerStyle["width"] = params.width;
 
   return (
     <div
@@ -32,18 +33,20 @@ export default function PopupRenderer({ params, children }) {
       }}
     >
       <div className="popup-container" style={containerStyle}>
-        {!params.hideHeader ?
+        {!params.hideHeader ? (
           <>
             <div className="popup-header">
-              <h2>{params.title??"Popup"}</h2>
-              {
-                !params.notDismissable ?
-                  <button onClick={(e) => setPopup({})}>
-                    <img src={closeIcon} />
-                  </button>
-                :
-                  null
-              }
+              <h2>{params.title ?? "Popup"}</h2>
+              {!params.notDismissable ? (
+                <button
+                  onClick={() => {
+                    if (params.onClose) params.onClose();
+                    setPopup({});
+                  }}
+                >
+                  <img src={closeIcon} />
+                </button>
+              ) : null}
             </div>
 
             <div
@@ -55,7 +58,7 @@ export default function PopupRenderer({ params, children }) {
               }}
             ></div>
           </>
-          : null}
+        ) : null}
 
         {children}
       </div>

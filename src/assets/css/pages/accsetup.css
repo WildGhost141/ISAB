@@ -17,22 +17,49 @@
 
     padding: 2rem 3rem;
 
-    overflow-y: scroll;
+    /* the step scrolls, the Previous/Continue controls stay in view */
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow: hidden;
 }
 .step-container h1 {
     font-size: 1.25rem;
 }
-.step-container > *:not(:last-child) {
+.step-container .step-content {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.25rem; /* keeps the scrollbar off the cards */
+}
+.step-container .step-fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+.step-container .step-fieldset > *:not(:last-child) {
     margin-bottom: 1rem;
 }
+.step-container .step-fieldset:disabled {
+    opacity: 0.65;
+}
+.step-container .step-saved-note {
+    font-size: 0.875rem;
+    color: var(--secondary-col);
+    font-weight: bold;
+}
 .step-container .step-controls {
-    margin-top: 3rem;
     width: 100%;
 
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     gap: 1rem;
+}
+.step-container .step-controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 .personal-details-container {
@@ -55,6 +82,8 @@
     gap: 1rem;
 }
 .personal-details-container > .picture-change > img {
+    cursor: pointer;
+    object-fit: cover;
     width: 80%;
     height: auto;
     aspect-ratio: 1/1;
@@ -106,4 +135,199 @@
 }
 .personal-details-container .skills-container > button > input:focus {
     outline: none;
+}
+
+/* ---------- Steps 2 and 3: education / work experience ---------- */
+
+.step-container h1.step-heading {
+    color: var(--primary-col);
+}
+.step-container .step-intro {
+    font-size: 0.875rem;
+}
+
+.step-container .add-entry {
+    width: 100%;
+    padding: 0.4rem;
+    font-size: 0.875rem;
+    background-color: transparent;
+    color: var(--tertiary-col);
+    border: 3px dashed var(--tertiary-col);
+    border-radius: 8px;
+}
+.step-container .add-entry:hover {
+    background-color: rgba(176, 206, 136, 0.2);
+}
+
+.entry-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.entry-card {
+    position: relative;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--primary-col);
+    border-radius: 8px;
+    font-size: 0.875rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.entry-card .entry-remove {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.5rem;
+    padding: 0;
+    width: 1.4rem;
+    height: 1.4rem;
+    background: none;
+    opacity: 0.35;
+}
+.entry-card .entry-remove:hover {
+    opacity: 1;
+}
+.entry-card .entry-remove img {
+    width: 100%;
+    height: 100%;
+}
+
+.entry-card .entry-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-right: 1.8rem; /* room for the remove button */
+}
+.entry-card .entry-text {
+    white-space: nowrap;
+}
+.entry-card .entry-pin {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+/* inputs that look like plain text until you hover/focus them */
+.entry-card .entry-field {
+    font-size: inherit;
+    color: black;
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed transparent;
+    border-radius: 0;
+    padding: 0.1rem 0.15rem;
+    min-width: 0;
+}
+.entry-card .entry-field.strong {
+    font-weight: bold;
+}
+.entry-card .entry-field.grow {
+    /* shrink-wraps the text so the name and "(Type)" sit together; browsers
+       without field-sizing fall back to a default width */
+    field-sizing: content;
+    flex: 0 1 auto;
+    min-width: 10rem;
+}
+.entry-card select.entry-field {
+    field-sizing: content;
+    cursor: pointer;
+}
+.entry-card .entry-row > .entry-field:first-child {
+    margin-left: -0.15rem; /* lines input text up with the plain text rows */
+}
+.entry-card .entry-field.year {
+    width: 3.6rem;
+    text-align: center;
+}
+.entry-card .entry-field::placeholder {
+    color: #a3a3a3;
+    font-weight: normal;
+}
+.entry-card .entry-field:hover {
+    border-bottom-color: rgba(4, 57, 21, 0.35);
+}
+.entry-card .entry-field:focus {
+    outline: none;
+    border-bottom: 1px solid var(--secondary-col);
+}
+.entry-card select.entry-field:has(option[value=""]:checked) {
+    color: #a3a3a3;
+    font-weight: normal;
+}
+
+/* custom checkbox, light green like the design */
+.check-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    cursor: pointer;
+}
+.entry-card .entry-check {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    background-color: white;
+    border: 2px solid var(--tertiary-col);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.entry-card .entry-check:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b0ce88' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E");
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.entry-card .entry-check:focus-visible {
+    outline: 2px solid var(--secondary-col);
+    outline-offset: 2px;
+}
+
+/* work experience description */
+.entry-card textarea.entry-desc {
+    min-height: 4.5rem;
+    margin-top: 0.2rem;
+    font-size: inherit;
+    border-width: 1px;
+    border-radius: 6px;
+}
+.entry-card textarea.entry-desc:focus {
+    border-width: 2px;
+}
+.entry-card textarea.entry-desc::placeholder {
+    color: #c4c4c4;
+}
+
+/* skills of a work experience */
+.entry-card .entry-skills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+.entry-card .skill-chip {
+    padding: 0.15rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: normal;
+    border-radius: 100px;
+    background-color: var(--tertiary-col);
+    transition: 0.5s;
+}
+.entry-card .skill-chip:hover {
+    background-color: var(--primary-col);
+}
+.entry-card .entry-field.skill-draft {
+    field-sizing: content;
+    min-width: 11rem;
+}
+
+/* ---------- Step 4: schedule ---------- */
+
+.step-container .schedule-summary {
+    font-size: 0.875rem;
+    color: var(--secondary-col);
+    font-weight: bold;
 }

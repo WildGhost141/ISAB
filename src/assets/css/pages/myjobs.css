@@ -1,0 +1,80 @@
+.myjobs-parent {
+    padding: 2rem 1.5rem;
+    background-color: white;
+}
+.myjobs-container {
+    width: 100%;
+    max-width: 44rem;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.myjobs-container h1 {
+    font-size: 1.5rem;
+    color: var(--primary-col);
+}
+
+/* Applied / Accepted switch */
+.myjobs-tabs {
+    display: flex;
+    border: 1px solid var(--primary-col);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.myjobs-tabs button {
+    flex: 1 1 0;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: normal;
+    color: black;
+    background-color: white;
+    border-radius: 0;
+}
+.myjobs-tabs button + button {
+    border-left: 1px solid var(--primary-col);
+}
+.myjobs-tabs button.active {
+    color: white;
+    background-color: var(--secondary-col);
+}
+
+.myjobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.myjobs-card {
+    padding: 0.5rem 0.5rem 0.75rem;
+    border: 1px solid var(--primary-col);
+    border-radius: 8px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.myjobs-card h2 {
+    font-size: 1.25rem;
+    color: var(--primary-col);
+}
+.myjobs-card p {
+    font-size: 0.875rem;
+}
+.myjobs-card button {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: normal;
+    margin-top: 0.2rem;
+}
+.myjobs-card .myjobs-date {
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+.myjobs-message {
+    font-size: 0.875rem;
+    color: var(--secondary-col);
+}

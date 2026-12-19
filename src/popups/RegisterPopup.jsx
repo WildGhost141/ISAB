@@ -8,11 +8,13 @@ import ErrorPopup from "./ErrorPopup";
 import request from "../util/api";
 import SuccessPopup from "./SuccessPopup";
 import { useNavigate } from "react-router-dom";
+import { LoginContext } from "../providers/LoginProvider";
 
 export default function RegisterPopup({ params }) {
   // params: {type: 'student'/'employer'}
 
   const { popup, setPopup } = useContext(PopupContext);
+  const { loginData, setLoginData } = useContext(LoginContext);
   let navigate = useNavigate();
 
   const [type, setType] = useState(params.type);
@@ -38,12 +40,22 @@ export default function RegisterPopup({ params }) {
         minWidth: "0px",
       });
 
+    window.localStorage.setItem("auth_token", res.auth_token);
+    const verif = await request("GET", "/user/profile/validate");
+    if (verif.error)
+      setPopup({
+        elements: <ErrorPopup />,
+        title: "Failed to validate identity",
+        msg: "Some features may not work correctly",
+      });
+    else setLoginData(verif);
+
     setPopup({
       title: "Successfully Registered",
       elements: <SuccessPopup />,
       width: "fit-content",
       minWidth: "0px",
-      onclose:
+      onClose:
         type === "student"
           ? () => navigate("/accountsetup")
           : () => navigate("/dashboard"),

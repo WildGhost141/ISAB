@@ -1,20 +1,27 @@
 import "../assets/css/components/header.css";
 import uinLogo from "../assets/img/uinLogo.png";
 import testPfp from "../assets/img/tigrdop.jpg";
+import guestIcon from "../assets/img/icons/icon_account.svg";
+import { useContext } from "react";
+import { LoginContext } from "../providers/LoginProvider";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Header() {
+  const { loginData, setLoginData } = useContext(LoginContext);
+  const navigate = useNavigate();
+
   const navItems = [
     {
       label: "Explore",
-      route: "/",
+      route: "/explore",
     },
     {
       label: "My Jobs",
-      route: "/jobs",
+      route: "/myjobs",
     },
     {
       label: "For Employers",
-      route: "/",
+      route: "/employer",
     },
   ];
 
@@ -27,13 +34,21 @@ export default function Header() {
 
       <div className="navbar-container">
         {navItems.map((n, i) => (
-          <a key={i} href={n.route}>
+          <Link key={i} to={n.route} style={{ textDecoration: "none" }}>
             {n.label}
-          </a>
+          </Link>
         ))}
       </div>
 
-      <img className="pfp" src={testPfp} />
+      <img
+        onClick={() => navigate("/profile")}
+        className="pfp"
+        src={
+          loginData?.picture
+            ? "http://localhost:3001/img/" + loginData.picture
+            : guestIcon
+        }
+      />
     </header>
   );
 }

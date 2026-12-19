@@ -1,15 +1,19 @@
 export default async function request(method, endpoint, body) {
   const token = window.localStorage.getItem('auth_token');
 
+  // FormData (file uploads) is sent as is: the browser sets the multipart
+  // Content-Type itself, including its boundary
+  const isForm = body instanceof FormData;
+
   const options = {
     method: method,
     headers: {
       authorization: token ? `Bearer ${token}` : null,
       accept: "application/json",
-      'Content-Type': 'application/json'
     }
   };
-  if (method != "GET") options['body'] = JSON.stringify(body);
+  if (!isForm) options.headers['Content-Type'] = 'application/json';
+  if (method != "GET") options['body'] = isForm ? body : JSON.stringify(body);
 
   try {
     const req = await fetch('http://localhost:3001' + endpoint, options);

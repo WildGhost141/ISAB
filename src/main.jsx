@@ -5,9 +5,13 @@ import App from "./App.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import LoginProvider from "./providers/LoginProvider.jsx";
 import PopupProvider from "./providers/PopupProvider.jsx";
-import GlobalsContainer from "./components/globals/GlobalsContainer.jsx";
 import AccountSetup from "./pages/AccountSetup.jsx";
 import Auth from "./pages/Auth.jsx";
+import Explore from "./pages/Explore.jsx";
+import JobDetails from "./pages/JobDetails.jsx";
+import Profile from "./pages/Profile.jsx";
+import MyJobs from "./pages/MyJobs.jsx";
+import Employer from "./pages/Employer.jsx";
 
 const router = createBrowserRouter([
   {
@@ -17,6 +21,26 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Auth />,
+      },
+      {
+        path: "/explore",
+        element: <Explore />,
+      },
+      {
+        path: "/job/:id_job",
+        element: <JobDetails />,
+      },
+      {
+        path: "/profile",
+        element: <Profile />,
+      },
+      {
+        path: "/myjobs",
+        element: <MyJobs />,
+      },
+      {
+        path: "/employer",
+        element: <Employer />,
       },
       {
         path: "/accountsetup",
@@ -35,7 +59,6 @@ createRoot(document.getElementById("root")).render(
     <LoginProvider>
       <PopupProvider>
         <RouterProvider router={router} />
-        <GlobalsContainer />
       </PopupProvider>
     </LoginProvider>
   </StrictMode>,
