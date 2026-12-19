@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import request from "../util/api.js";
+import { useContext } from "react";
+import { PopupContext } from "../providers/PopupProvider.jsx";
+import LoadingPopup from "../popups/LoadingPopup.jsx";
+import ErrorPopup from "../popups/ErrorPopup.jsx";
+import SchedulePopup from "../popups/SchedulePopup.jsx";
 
 function formatSalary(salary) {
   if (salary === null || salary === undefined || salary === "") {
@@ -32,6 +37,7 @@ function formatDate(date) {
 
 export default function JobDetails() {
   const { id_job } = useParams();
+  const { popup, setPopup } = useContext(PopupContext);
   const navigate = useNavigate();
 
   const [job, setJob] = useState(null);
@@ -55,6 +61,7 @@ export default function JobDetails() {
 
       if (response && !response.error) {
         setJob(response);
+        if (response.has_applied) setApplicationSubmitted(true);
       } else {
         setError(
           response?.error?.details ||
@@ -429,15 +436,44 @@ export default function JobDetails() {
           <aside className="job-schedule">
             <h2>Working Schedules</h2>
 
-            <button type="button" onClick={() => setScheduleNotice(true)}>
+            <button
+              type="button"
+              onClick={async () => {
+                setPopup({
+                  elements: <LoadingPopup />,
+                  hideHeader: true,
+                  notDismissable: true,
+                });
+
+                const schedule = await request(
+                  "GET",
+                  `/job/${id_job}/schedule`,
+                );
+                if (schedule.error)
+                  return setPopup({
+                    elements: <ErrorPopup />,
+                    title: "An error has occurred",
+                    msg: "Failed to load schedule",
+                  });
+
+                setPopup({
+                  hideHeader: true,
+                  width: "min(1000px, 90vw)",
+                  elements: (
+                    <SchedulePopup
+                      params={{
+                        title: "Job Schedule",
+                        subtitle: "Below is the required schedule for this job",
+                        startData: schedule,
+                        editable: false,
+                      }}
+                    />
+                  ),
+                });
+              }}
+            >
               Click to view full schedules
             </button>
-
-            {scheduleNotice && (
-              <p className="job-schedule-notice">
-                Schedule viewer coming soon!
-              </p>
-            )}
           </aside>
         </div>
       </div>

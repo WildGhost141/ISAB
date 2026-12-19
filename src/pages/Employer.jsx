@@ -18,7 +18,13 @@ import {
 const icon = (path) =>
   function Icon() {
     return (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="currentColor"
+        aria-hidden="true"
+      >
         <path d={path} />
       </svg>
     );
@@ -62,7 +68,13 @@ export default function Employer() {
     else
       setPopup({
         title: "Couldn't load applicants",
-        elements: <ErrorPopup params={{ msg: "Something went wrong while loading your applicants." }} />,
+        elements: (
+          <ErrorPopup
+            params={{
+              msg: "Something went wrong while loading your applicants.",
+            }}
+          />
+        ),
         width: "fit-content",
         minWidth: "0px",
       });
@@ -89,11 +101,13 @@ export default function Employer() {
   const updateStatuses = (update) => {
     const next = update(statuses);
     setStatuses(next);
-    saveStatuses(company.id_company, next);
+    saveStatuses(company?.id_company, next);
   };
 
   const unread = applications.filter(
-    (a) => !statuses.read[applicationKey(a)] && !statuses.rejected[applicationKey(a)],
+    (a) =>
+      !statuses.read[applicationKey(a)] &&
+      !statuses.rejected[applicationKey(a)],
   ).length;
 
   let content;
@@ -112,7 +126,8 @@ export default function Employer() {
         </button>
       </>
     );
-  else if (company === undefined) content = <p className="employer-note">Loading...</p>;
+  else if (company === undefined)
+    content = <p className="employer-note">Loading...</p>;
   else if (tab === "company")
     content = <CompanyDetails company={company} onSaved={loadCompany} />;
   else if (!company)
